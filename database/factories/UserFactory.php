@@ -25,11 +25,19 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+
             'name' => fake()->name(),
+
             'email' => fake()->unique()->safeEmail(),
+
             'email_verified_at' => now(),
+
             'password' => static::$password ??= Hash::make('password'),
+
             'remember_token' => Str::random(10),
+
+            'rol' => 'cliente',
+
         ];
     }
 
@@ -39,7 +47,45 @@ class UserFactory extends Factory
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
+
             'email_verified_at' => null,
+
+        ]);
+    }
+
+    /**
+     * Usuario administrador
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+
+            'rol' => 'admin',
+
+        ]);
+    }
+
+    /**
+     * Usuario editor
+     */
+    public function editor(): static
+    {
+        return $this->state(fn (array $attributes) => [
+
+            'rol' => 'editor',
+
+        ]);
+    }
+
+    /**
+     * Usuario cliente
+     */
+    public function cliente(): static
+    {
+        return $this->state(fn (array $attributes) => [
+
+            'rol' => 'cliente',
+
         ]);
     }
 }
